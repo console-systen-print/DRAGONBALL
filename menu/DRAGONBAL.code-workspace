@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "DRAGONBAL",
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "DRAGONBAL"
+	}
+}

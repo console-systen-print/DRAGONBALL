@@ -1,0 +1,56 @@
+@import url(https://fonts.google.com/specimen/Grechen+Fuemen#standard-styles);
+body{
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%; background:url(https://i.pinimg.com/originals/db/7c/e7/db7ce7d5a9a8dcd161e01abb43e99760.jpg);
+  z-index:1;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.center{text-align:center;
+font-family:'Grechen Fuemen', cursive;
+font-size:1rem;
+line-height:1;
+margin:0;}
+
+
+#box-container{
+  background:rgba(204,204,255,0.8);
+  display:block;
+  margin:auto;
+  width:60%;
+  z-index:2;
+  font-family:'Grechen Fuemen', cursive;
+  border-radius:5px;
+  font-size:1rem;
+line-height:1;
+  
+}
+.group{
+  padding: 0px 0px 0px 5%;
+  
+}
+#description{
+  color:white;
+}
+button{display:flex;
+margin:auto;
+}
+input,button,select{
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+#sub-button{display:block;
+margin:auto;
+padding:2% 20% 2% 20%;
+border-radius:10px;
+background-color:orange;}
+#sub-button:hover{background-color:red;
+}
+
+
+ 

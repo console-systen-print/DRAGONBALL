@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking - Dragon Ball</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: black;
+            color: white;
+        }
+
+        .container {
+            margin-top: 40px;
+        }
+
+        .titulo {
+            text-align: center;
+            color: #ffcc00;
+            margin-bottom: 30px;
+        }
+
+        .card-rank {
+            background: #1c1c1c;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .posicao {
+            font-size: 20px;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="titulo">🏆 Ranking dos Guerreiros</h1>
+
+        <div id="listaRank"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, get, query, orderByChild, limitToFirst }
+            from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getAuth, onAuthStateChanged }
+            from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAYdxTh0ORBuBrZqSFnH8uOPRkeaMvBFGw",
+            authDomain: "dragonball-8800f.firebaseapp.com",
+            databaseURL: "https://dragonball-8800f-default-rtdb.firebaseio.com",
+            projectId: "dragonball-8800f",
+            storageBucket: "dragonball-8800f.firebasestorage.app",
+            messagingSenderId: "559682151217",
+            appId: "1:559682151217:web:862a49e1508c992ca94610",
+            measurementId: "G-CEZ4NW09DV"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+
+        // 🔒 proteção (só logado entra)
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.replace("login.html");
+            } else {
+                carregarRank();
+            }
+        });
+
+        // 🏆 buscar ranking
+        async function carregarRank() {
+            const q = query(
+                ref(db, 'rank'),
+                orderByChild('melhorTempo'),
+                limitToFirst(10)
+            );
+
+            const snap = await get(q);
+
+            const lista = document.getElementById("listaRank");
+            lista.innerHTML = "";
+
+            let pos = 1;
+
+            snap.forEach((child) => {
+                const d = child.val();
+
+                if (!d.melhorTempo || d.melhorTempo === 999999) {
+                    d.melhorTempo = "sem recorde";
+                }
+
+                lista.innerHTML += `
+            <div class="card-rank">
+                <div class="posicao">#${pos}</div>
+                <div>
+                    <strong>${d.nome}</strong><br>
+                    🧑 ${d.personagem}
+                </div>
+                <div>
+                    ⏱️ ${d.melhorTempo} ms<br>
+                    🏆 ${d.vitorias} vitórias
+                </div>
+            </div>
+        `;
+
+                pos++;
+            });
+        }
+        if (!snap.exists()) {
+            document.getElementById("listaRank").innerHTML =
+                "<p style='text-align:center'>Nenhum jogador ainda 🥲</p>";
+            return;
+        }
+        
+
+    </script>
+
+</body>
+
+</html>
